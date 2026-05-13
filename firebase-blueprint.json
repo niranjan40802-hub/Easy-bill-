@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A product in the inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "barcode": { "type": "string" },
+        "category": { "type": "string" },
+        "rp": { "type": "number", "description": "Received Price" },
+        "ep": { "type": "number", "description": "Extra Price" },
+        "pp": { "type": "number", "description": "Profit Price" },
+        "tp": { "type": "number", "description": "Total Price (Sales Price)" },
+        "stock": { "type": "number" },
+        "batchNumber": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "code", "tp", "stock"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "A billing transaction.",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "totalProfit": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "sellerId": { "type": "string" }
+      },
+      "required": ["items", "totalAmount", "totalProfit", "paymentMethod", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global shop settings.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string" },
+        "shopContact": { "type": "string" },
+        "shopAddress": { "type": "string" },
+        "isSetup": { "type": "boolean" },
+        "ownerEmail": { "type": "string" }
+      }
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User account information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "PurchaseOrder": {
+      "title": "Purchase Order",
+      "description": "Stock procurement from suppliers.",
+      "type": "object",
+      "properties": {
+        "orderDate": { "type": "string" },
+        "supplier": { "type": "string" },
+        "items": { "type": "array" },
+        "totalCost": { "type": "number" },
+        "expectedDeliveryDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Received"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["orderDate", "supplier", "items", "totalCost", "status"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Collection of all products in inventory."
+    },
+    "sales": {
+      "schema": "Sale",
+      "description": "Collection of all sales records."
+    },
+    "purchaseOrders": {
+      "schema": "PurchaseOrder",
+      "description": "Collection of all purchase orders for stock intake."
+    },
+    "settings": {
+      "schema": "Settings",
+      "description": "Global settings document."
+    },
+    "users": {
+      "schema": "UserProfile",
+      "description": "User profiles and roles."
+    }
+  }
+}
