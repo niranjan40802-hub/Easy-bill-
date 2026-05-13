@@ -111,26 +111,54 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-indigo-600 p-4">
+      <div className="flex min-h-screen items-center justify-center bg-slate-900 p-4 font-sans">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 bg-indigo-500/20 blur-[120px] rounded-full" />
+          <div className="absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-blue-500/20 blur-[120px] rounded-full" />
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="w-full max-w-md rounded-[2.5rem] bg-white p-10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] z-10"
         >
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 leading-tight">Easy Bill POS</h1>
-            <p className="mt-2 text-slate-600">Smart Billing, Simplified.</p>
+          <div className="mb-10 text-center">
+            <div className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-indigo-600 text-white mb-6 shadow-xl shadow-indigo-600/20 scale-110">
+              <LogIn className="h-10 w-10" />
+            </div>
+            <h1 className="text-4xl font-black tracking-tight text-slate-900 leading-tight">
+              Easy Bill <span className="text-indigo-600">POS</span>
+            </h1>
+            <p className="mt-4 text-slate-500 font-bold text-lg">
+              Smart Billing. Simplified.
+            </p>
           </div>
-          <button
-            onClick={signIn}
-            className="flex w-full items-center justify-center gap-3 rounded-xl bg-indigo-600 px-6 py-4 text-lg font-semibold text-white transition-all hover:bg-indigo-700 active:scale-95"
-          >
-            <LogIn className="h-6 w-6" />
-            Sign in with Google
-          </button>
-          <p className="mt-6 text-center text-xs text-slate-400">
-            By signing in, you agree to our Terms of Service.
-          </p>
+
+          <div className="space-y-6">
+            <button
+              onClick={signIn}
+              className="flex w-full items-center justify-center gap-4 rounded-2xl bg-slate-900 px-6 py-5 text-xl font-black text-white transition-all hover:bg-slate-800 active:scale-95 shadow-2xl shadow-slate-900/20 group"
+            >
+              <LogIn className="h-6 w-6 text-indigo-400 group-hover:translate-x-1 transition-transform" />
+              Sign in with Google
+            </button>
+            
+            <div className="flex items-center gap-4 py-2">
+              <div className="h-px flex-1 bg-slate-100" />
+              <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Enterprise Edition</span>
+              <div className="h-px flex-1 bg-slate-100" />
+            </div>
+
+            <p className="text-center text-xs text-slate-400 font-medium leading-relaxed">
+              By signing in, you agree to our <span className="text-slate-900 font-bold underline cursor-pointer">Terms of Service</span> and <span className="text-slate-900 font-bold underline cursor-pointer">Privacy Policy</span>.
+            </p>
+          </div>
+
+          <div className="mt-12 flex justify-center gap-2">
+            <div className="h-1 w-6 rounded-full bg-slate-100" />
+            <div className="h-1 w-12 rounded-full bg-indigo-600" />
+            <div className="h-1 w-6 rounded-full bg-slate-100" />
+          </div>
         </motion.div>
       </div>
     );

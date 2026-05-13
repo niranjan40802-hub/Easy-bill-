@@ -30,12 +30,12 @@ export function UnlockScreen({ onUnlock }: UnlockScreenProps) {
         className="w-full max-w-md rounded-3xl bg-slate-800 p-10 shadow-2xl ring-1 ring-white/10"
       >
         <div className="mb-10 flex flex-col items-center">
-          <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 ring-2 ring-indigo-500/20 rotate-12">
-            <Lock className="h-10 w-10 -rotate-12" />
+          <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-indigo-500 text-white shadow-xl shadow-indigo-500/20">
+            <Lock className="h-10 w-10" />
           </div>
-          <h2 className="text-3xl font-black tracking-tight text-white">Software Locked</h2>
-          <p className="mt-3 text-center text-slate-400 font-medium">
-            Activation required. Enter the secret password to enable Easy Bill POS permanently on this device.
+          <h2 className="text-3xl font-black tracking-tight text-white leading-tight text-center">Software Locked</h2>
+          <p className="mt-3 text-center text-slate-400 font-bold max-w-[280px]">
+            Activation required. Enter your secret password to unlock Easy Bill POS.
           </p>
         </div>
 
