@@ -183,13 +183,6 @@ export function Billing() {
       setLastSaleId(saleRef.id);
       setIsSuccess(true);
       
-      // Simulate real-time notification
-      if (settings?.ownerEmail || settings?.ownerMobile) {
-        setTimeout(() => {
-          showNotification(`Notification sent: Bill for ${formatCurrency(finalTotal)} sent to ${settings?.ownerEmail || settings?.ownerMobile}`, 'success');
-        }, 1500);
-      }
-      
       // Check for low stock alerts
       if (settings?.enableInAppAlerts || settings?.enableEmailAlerts) {
         const threshold = settings.lowStockThreshold || 10;

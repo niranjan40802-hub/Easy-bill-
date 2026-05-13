@@ -12,7 +12,6 @@ import { cn } from './lib/utils.ts';
 import { motion, AnimatePresence } from 'motion/react';
 import { Layout } from './components/Layout.tsx';
 import { UnlockScreen } from './pages/Unlock.tsx';
-import { RegistrationScreen } from './pages/Registration.tsx';
 import { Dashboard } from './pages/Dashboard.tsx';
 import { Products } from './pages/Products.tsx';
 import { Billing } from './pages/Billing.tsx';
@@ -46,7 +45,6 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
   const [isUnlocked, setIsUnlocked] = useState(() => localStorage.getItem('easy_bill_unlocked') === 'true');
-  const [isRegistered, setIsRegistered] = useState(() => localStorage.getItem('easy_bill_registered') === 'true');
   const [notifications, setNotifications] = useState<{ id: string; msg: string; type: 'info' | 'success' | 'warning' | 'error' }[]>([]);
 
   const showNotification = (msg: string, type: 'info' | 'success' | 'warning' | 'error' = 'info') => {
@@ -97,10 +95,6 @@ export default function App() {
 
   if (!isUnlocked) {
     return <UnlockScreen onUnlock={() => setIsUnlocked(true)} />;
-  }
-
-  if (!isRegistered) {
-    return <RegistrationScreen onComplete={() => setIsRegistered(true)} />;
   }
 
   if (loading) {
