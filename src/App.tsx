@@ -11,7 +11,6 @@ import { UserProfile, UserRole } from './types.ts';
 import { cn } from './lib/utils.ts';
 import { motion, AnimatePresence } from 'motion/react';
 import { Layout } from './components/Layout.tsx';
-import { UnlockScreen } from './pages/Unlock.tsx';
 import { Dashboard } from './pages/Dashboard.tsx';
 import { Products } from './pages/Products.tsx';
 import { Billing } from './pages/Billing.tsx';
@@ -44,7 +43,6 @@ export default function App() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
-  const [isUnlocked, setIsUnlocked] = useState(() => localStorage.getItem('easy_bill_unlocked') === 'true');
   const [notifications, setNotifications] = useState<{ id: string; msg: string; type: 'info' | 'success' | 'warning' | 'error' }[]>([]);
 
   const showNotification = (msg: string, type: 'info' | 'success' | 'warning' | 'error' = 'info') => {
@@ -93,10 +91,6 @@ export default function App() {
     await signOut(auth);
   };
 
-  if (!isUnlocked) {
-    return <UnlockScreen onUnlock={() => setIsUnlocked(true)} />;
-  }
-
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center bg-slate-50">
@@ -138,8 +132,8 @@ export default function App() {
           className="w-full max-w-md rounded-[3rem] bg-white p-12 shadow-[0_32px_120px_-20px_rgba(0,0,0,0.3)] z-10 relative"
         >
           <div className="mb-12 text-center">
-            <div className="inline-flex h-24 w-24 items-center justify-center rounded-[2rem] bg-indigo-600 text-white mb-8 shadow-2xl shadow-indigo-600/40 transform -rotate-3 hover:rotate-0 transition-transform duration-500">
-              <LogIn className="h-10 w-10 rotate-3 group-hover:rotate-0" />
+            <div className="inline-flex h-24 w-24 items-center justify-center rounded-[2rem] bg-indigo-600 text-white mb-8 shadow-2xl shadow-indigo-600/40">
+              <LogIn className="h-10 w-10" />
             </div>
             <h1 className="text-4xl font-black tracking-tight text-slate-900 leading-tight">
               Easy Bill <span className="text-indigo-600 underline decoration-indigo-200 underline-offset-8">POS</span>
