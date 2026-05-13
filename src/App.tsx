@@ -111,53 +111,69 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-900 p-4 font-sans">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 bg-indigo-500/20 blur-[120px] rounded-full" />
-          <div className="absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-blue-500/20 blur-[120px] rounded-full" />
+      <div className="flex min-h-screen items-center justify-center bg-indigo-600 p-4 font-sans relative overflow-hidden">
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 pointer-events-none">
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.2, 1],
+              rotate: [0, 90, 180],
+            }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="absolute -top-1/4 -left-1/4 w-[70%] h-[70%] bg-white/10 blur-[100px] rounded-full" 
+          />
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.5, 1],
+              rotate: [0, -45, 0],
+            }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+            className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] bg-blue-400/20 blur-[100px] rounded-full" 
+          />
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="w-full max-w-md rounded-[2.5rem] bg-white p-10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] z-10"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md rounded-[3rem] bg-white p-12 shadow-[0_32px_120px_-20px_rgba(0,0,0,0.3)] z-10 relative"
         >
-          <div className="mb-10 text-center">
-            <div className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-indigo-600 text-white mb-6 shadow-xl shadow-indigo-600/20 scale-110">
-              <LogIn className="h-10 w-10" />
+          <div className="mb-12 text-center">
+            <div className="inline-flex h-24 w-24 items-center justify-center rounded-[2rem] bg-indigo-600 text-white mb-8 shadow-2xl shadow-indigo-600/40 transform -rotate-3 hover:rotate-0 transition-transform duration-500">
+              <LogIn className="h-10 w-10 rotate-3 group-hover:rotate-0" />
             </div>
             <h1 className="text-4xl font-black tracking-tight text-slate-900 leading-tight">
-              Easy Bill <span className="text-indigo-600">POS</span>
+              Easy Bill <span className="text-indigo-600 underline decoration-indigo-200 underline-offset-8">POS</span>
             </h1>
-            <p className="mt-4 text-slate-500 font-bold text-lg">
-              Smart Billing. Simplified.
+            <p className="mt-6 text-slate-500 font-bold text-xl">
+              Precision Billing. <br />Simplified for Growth.
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-8">
             <button
               onClick={signIn}
-              className="flex w-full items-center justify-center gap-4 rounded-2xl bg-slate-900 px-6 py-5 text-xl font-black text-white transition-all hover:bg-slate-800 active:scale-95 shadow-2xl shadow-slate-900/20 group"
+              className="group flex w-full items-center justify-center gap-4 rounded-3xl bg-slate-900 px-6 py-6 text-xl font-black text-white transition-all hover:bg-slate-800 hover:shadow-2xl active:scale-95 shadow-xl shadow-slate-900/20"
             >
               <LogIn className="h-6 w-6 text-indigo-400 group-hover:translate-x-1 transition-transform" />
               Sign in with Google
             </button>
             
-            <div className="flex items-center gap-4 py-2">
+            <div className="flex items-center gap-6 py-2">
               <div className="h-px flex-1 bg-slate-100" />
-              <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Enterprise Edition</span>
+              <span className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em]">Enterprise Login</span>
               <div className="h-px flex-1 bg-slate-100" />
             </div>
 
-            <p className="text-center text-xs text-slate-400 font-medium leading-relaxed">
-              By signing in, you agree to our <span className="text-slate-900 font-bold underline cursor-pointer">Terms of Service</span> and <span className="text-slate-900 font-bold underline cursor-pointer">Privacy Policy</span>.
+            <p className="text-center text-[11px] text-slate-400 font-bold leading-relaxed px-4">
+              Authorized personnel only. Access is monitored. By continuing, you agree to our <span className="text-slate-900 hover:text-indigo-600 transition-colors cursor-pointer">Security Protocol</span>.
             </p>
           </div>
 
-          <div className="mt-12 flex justify-center gap-2">
-            <div className="h-1 w-6 rounded-full bg-slate-100" />
-            <div className="h-1 w-12 rounded-full bg-indigo-600" />
-            <div className="h-1 w-6 rounded-full bg-slate-100" />
+          {/* Design Accent */}
+          <div className="mt-12 flex justify-center gap-3">
+            {[1, 2, 3].map(i => (
+              <div key={i} className={cn("h-1.5 rounded-full transition-all duration-700", i === 2 ? "w-12 bg-indigo-600" : "w-4 bg-slate-100")} />
+            ))}
           </div>
         </motion.div>
       </div>
